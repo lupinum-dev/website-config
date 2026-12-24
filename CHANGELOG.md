@@ -1,5 +1,13 @@
 # @lupinum/website-config
 
+## 0.3.0
+
+### Minor Changes
+
+- [#8](https://github.com/lupinum-dev/website-config/pull/8) [`6d2f63b`](https://github.com/lupinum-dev/website-config/commit/6d2f63b1b72934ae57ed611ce824230cdcd6babf) Thanks [@Mat4m0](https://github.com/Mat4m0)! - Change the `vite-plus` peer dependency from exactly 1.0.0 to `^1.5.1`.
+  
+  Version 1.5.1 fixes a critical security problem in the Vite dev server (GHSA-p4f5-76q4-ffq7). Update `vite-plus` in your site together with this package.
+
 ## 0.2.0
 
 ### Minor Changes
