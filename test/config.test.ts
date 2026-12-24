@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { describe, expect, it } from 'vitest'
@@ -33,4 +34,16 @@ describe('lupinumVite', () => {
     expect(config.lint.ignorePatterns).toEqual(expect.arrayContaining(['.nuxt/**', 'legacy/**']))
     expect(config.lint.rules).toEqual({ 'eqeqeq': 'error', 'no-console': 'off' })
   })
+
+  // Vite+ skips a renamed option without an error in our types, so the real tool reads the config of a small site.
+  it.each([
+    ['lint', 'eslint(eqeqeq)', 'public/generated.ts'],
+    ['fmt --check', 'app/unformatted.ts', 'content/page.md'],
+  ])('works in the real tool: vp %s', (command, reported, ignored) => {
+    const vp = fileURLToPath(new URL('../node_modules/.bin/vp', import.meta.url))
+    const run = spawnSync(vp, command.split(' '), { cwd: `${fixtures}site`, encoding: 'utf8' })
+    expect(run.status).not.toBe(0)
+    expect(run.stdout + run.stderr).toContain(reported)
+    expect(run.stdout + run.stderr).not.toContain(ignored)
+  }, 60_000)
 })
