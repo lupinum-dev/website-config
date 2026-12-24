@@ -16,43 +16,22 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
-    name: ${{ matrix.task }}
+  # The one required status check for the main branch ruleset. `pnpm verify` runs lint, typecheck,
+  # test, build and the dependency audit; together they take seconds, so they share one machine.
+  ci:
+    name: ci
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        # Keep in sync with the `verify` script in package.json.
-        task: [lint, typecheck, test, build, audit]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          # lint compares the pull request with origin/main.
-          fetch-depth: ${{ matrix.task == 'lint' && '0' || '1' }}
+          fetch-depth: 0 # lint compares the pull request with origin/main
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
           check-latest: true
           package-manager-cache: false
       - run: corepack enable pnpm
-      - if: matrix.task != 'audit'
-        run: pnpm install --frozen-lockfile
-      - if: matrix.task != 'audit'
-        run: pnpm ${{ matrix.task }}
-      # Only production advisories that reach a published package block releases.
-      - if: matrix.task == 'audit'
-        run: node scripts/audit-deps.mjs
-
-  # The one required status check for the main branch ruleset.
-  ci:
-    name: ci
-    if: always()
-    needs: check
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    steps:
-      - env:
-          RESULT: ${{ needs.check.result }}
-        run: test "$RESULT" = success
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
