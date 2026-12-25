@@ -16,7 +16,7 @@ Oxlint and oxfmt (through [Vite+](https://viteplus.dev)) check script code and f
 
 ## Requirements
 
-- Node.js 22.14 or later, Node.js 24, or Node.js 26.
+- Node.js 22.18 or later, Node.js 24.11 or later, or Node.js 26. `vite-plus` needs these versions.
 
 ## Installation
 
