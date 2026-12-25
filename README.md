@@ -42,6 +42,8 @@ This sets up:
 - **oxlint** for script code with the `vue`, `import`, `typescript`, `unicorn` and `oxc` plugins: correctness as errors, suspicious code as warnings, and type-aware rules in `.ts` files. Type errors are left to `nuxt typecheck`, because oxlint's type checker cannot resolve `.vue` imports.
 - **Vitest** for `app/**/*.test.ts` and `server/**/*.test.ts`.
 
+The formatter and the linter always skip `.nuxt/`, `.output/`, `.data/`, `.ginko/`, `.claude/` and `public/`.
+
 All options are optional:
 
 | Option | Default | Use |
