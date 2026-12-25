@@ -16,7 +16,7 @@ Oxlint and oxfmt (through [Vite+](https://viteplus.dev)) check script code and f
 
 ## Requirements
 
-- Node.js 22.14 or later, Node.js 24, or Node.js 26.
+- Node.js 22.18 or later, Node.js 24.11 or later, or Node.js 26. `vite-plus` needs these versions.
 
 ## Installation
 
@@ -42,6 +42,8 @@ This sets up:
 - **oxlint** for script code with the `vue`, `import`, `typescript`, `unicorn` and `oxc` plugins: correctness as errors, suspicious code as warnings, and type-aware rules in `.ts` files. Type errors are left to `nuxt typecheck`, because oxlint's type checker cannot resolve `.vue` imports.
 - **Vitest** for `app/**/*.test.ts` and `server/**/*.test.ts`.
 
+The formatter and the linter always skip `.nuxt/`, `.output/`, `.data/`, `.ginko/`, `.claude/` and `public/`.
+
 All options are optional:
 
 | Option | Default | Use |
@@ -55,6 +57,8 @@ All options are optional:
 
 ESLint checks Vue rules (`:key` in `v-for`, `v-if` with `v-for`, `v-html`), accessibility (`alt`, labels, keyboard handlers) and the [shadcn design-system rules](https://github.com/shadcn-ui/lint) (no raw colors, arbitrary values, unknown classes, inline styles or restyled components).
 
+Two design-system rules, `no-restyle` and `require-static-classes`, know a component only through an `import` in the same file. They do not report components that Nuxt imports automatically, such as `<UiButton class="p-4">`. The other rules check those too.
+
 ```js
 // eslint.config.js
 import { lupinumTemplateLint } from '@lupinum/website-config/eslint'
@@ -66,7 +70,7 @@ Run it on templates only: `eslint --max-warnings=0 "app/**/*.vue"`.
 
 | Option | Default | Use |
 | --- | --- | --- |
-| `shadcn` | `'error'` | Severity of the design-system rules. An existing site starts with `'warn'` and tightens later. |
+| `shadcn` | `'error'` | Severity of the design-system rules. An existing site starts with `'warn'`, without `--max-warnings=0` in its lint command (that flag makes every warning fail), and tightens later. |
 | `ignores` | `[]` | Extra paths ESLint skips |
 
 Flat-config objects after the options are appended and win over the defaults:
@@ -77,6 +81,12 @@ export default lupinumTemplateLint({}, { files: ['app/components/legacy/**'], ru
 
 ## Scripts
 
+`nuxt typecheck` needs two more packages. Stay below TypeScript 6.1: neither the template lint nor `vue-tsc` works with TypeScript 7.
+
+```bash
+pnpm add -D "typescript@<6.1" vue-tsc
+```
+
 ```json
 {
   "lint:vue": "eslint --max-warnings=0 \"app/**/*.vue\"",
@@ -85,7 +95,9 @@ export default lupinumTemplateLint({}, { files: ['app/components/legacy/**'], ru
 }
 ```
 
-Start Nuxt with `vp run dev`, never `vp dev`: the built-in command starts plain Vite. Nuxt prints `NUXT_B5004` about `vite.config.ts` at startup. That is expected: Vite+ needs the file and Nuxt does not read it.
+Run them with `pnpm`, for example `pnpm verify`. In a new site, run `pnpm exec vp check --fix` once first: it formats the files that Nuxt created. Do the same after an update of `vite-plus`, because a new formatter version can format some files differently.
+
+Start Nuxt with `pnpm dev`, never `vp dev`: the built-in command starts plain Vite. Nuxt does not read `vite.config.ts`; only Vite+ does.
 
 ## Contributing
 

@@ -11,8 +11,8 @@ export interface LupinumViteOptions {
   testInclude?: string[]
 }
 
-/** Build output and served files that no tool should read. */
-const generated = ['.nuxt/**', '.output/**', '.data/**', '.ginko/**', 'public/**']
+/** Build output, served files and local agent files (settings, worktrees) that no tool should read. */
+const generated = ['.nuxt/**', '.output/**', '.data/**', '.ginko/**', '.claude/**', 'public/**']
 
 /**
  * The Vite+ settings for a Lupinum Nuxt site: oxfmt, oxlint and Vitest.
