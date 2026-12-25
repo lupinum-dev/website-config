@@ -44,14 +44,22 @@ This sets up:
 
 The formatter and the linter always skip `.nuxt/`, `.output/`, `.data/`, `.ginko/`, `.claude/` and `public/`.
 
-All options are optional:
+Class sorting reads the Tailwind theme from `app/assets/css/main.css`.
 
-| Option | Default | Use |
-| --- | --- | --- |
-| `stylesheet` | `app/assets/css/main.css` | The Tailwind v4 entry file used to sort classes |
-| `ignore` | `[]` | Extra paths the formatter and linter skip |
-| `rules` | `{}` | Oxlint rules to add or change, merged over the defaults |
-| `testInclude` | see above | Test file patterns |
+There is one option, for more paths that the formatter and the linter skip:
+
+```ts
+export default defineConfig(lupinumVite({ ignore: ['research/**'] }))
+```
+
+The function returns a plain object. A site with another need changes a value there:
+
+```ts
+const config = lupinumVite()
+config.lint.rules['no-console'] = 'off'
+
+export default defineConfig(config)
+```
 
 ## ESLint: Vue templates only
 
@@ -71,9 +79,8 @@ Run it on templates only: `eslint --max-warnings=0 "app/**/*.vue"`.
 | Option | Default | Use |
 | --- | --- | --- |
 | `shadcn` | `'error'` | Severity of the design-system rules. An existing site starts with `'warn'`, without `--max-warnings=0` in its lint command (that flag makes every warning fail), and tightens later. |
-| `ignores` | `[]` | Extra paths ESLint skips |
 
-Flat-config objects after the options are appended and win over the defaults:
+Flat-config objects after the options are appended and win over the defaults. An object with only `ignores` skips more paths:
 
 ```js
 export default lupinumTemplateLint({}, { files: ['app/components/legacy/**'], rules: { 'shadcn/no-arbitrary-values': 'off' } })

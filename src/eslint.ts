@@ -7,11 +7,9 @@ import tseslint from 'typescript-eslint'
 export interface TemplateLintOptions {
   /** Severity of the design-system rules. `warn` while an existing site adopts them. */
   shadcn?: 'error' | 'warn' | 'off'
-  /** Extra glob patterns ESLint skips. */
-  ignores?: string[]
 }
 
-export const shadcnRules = [
+const shadcnRules = [
   'no-raw-colors',
   'no-unknown-classes',
   'no-arbitrary-values',
@@ -28,7 +26,7 @@ export const shadcnRules = [
 export function lupinumTemplateLint(options: TemplateLintOptions = {}, ...extra: Linter.Config[]): Linter.Config[] {
   const level = options.shadcn ?? 'error'
   return [
-    { ignores: ['.nuxt/**', '.output/**', 'node_modules/**', 'dist/**', ...(options.ignores ?? [])] },
+    { ignores: ['.nuxt/**', '.output/**', 'node_modules/**', 'dist/**'] },
     ...pluginVue.configs['flat/essential'],
     ...pluginA11y.configs['flat/recommended'],
     {
