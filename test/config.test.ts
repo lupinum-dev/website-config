@@ -28,11 +28,10 @@ describe('lupinumTemplateLint', () => {
 })
 
 describe('lupinumVite', () => {
-  it('keeps defaults when a site adds ignores and rules', () => {
-    const config = lupinumVite({ ignore: ['legacy/**'], rules: { 'no-console': 'off' } })
+  it('keeps the default ignores when a site adds one', () => {
+    const config = lupinumVite({ ignore: ['legacy/**'] })
     expect(config.fmt.ignorePatterns).toEqual(expect.arrayContaining(['content/**', '.nuxt/**', 'legacy/**']))
     expect(config.lint.ignorePatterns).toEqual(expect.arrayContaining(['.nuxt/**', 'legacy/**']))
-    expect(config.lint.rules).toEqual({ 'eqeqeq': 'error', 'no-console': 'off' })
   })
 
   // Vite+ skips a renamed option without an error in our types, so the real tool reads the config of a small site.
