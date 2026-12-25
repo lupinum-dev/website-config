@@ -1,5 +1,23 @@
 # @lupinum/website-config
 
+## 0.4.0
+
+### Minor Changes
+
+- [#15](https://github.com/lupinum-dev/website-config/pull/15) [`2983cd0`](https://github.com/lupinum-dev/website-config/commit/2983cd07ef91103fe899591fa076b2dc3763281b) Thanks [@Mat4m0](https://github.com/Mat4m0)! - Remove options that no site uses: `stylesheet`, `rules` and `testInclude` of `lupinumVite`, `ignores` of `lupinumTemplateLint`, and the export `shadcnRules`.
+  
+  `lupinumVite()` returns a plain object, so a site can change a value there, for example `config.lint.rules['no-console'] = 'off'`. For more ignored paths in ESLint, pass `{ ignores: ['legacy/**'] }` after the options of `lupinumTemplateLint`.
+
+- [#13](https://github.com/lupinum-dev/website-config/pull/13) [`2be5a8c`](https://github.com/lupinum-dev/website-config/commit/2be5a8c7d179924a54a44493ce0f0d5495aa661a) Thanks [@Mat4m0](https://github.com/Mat4m0)! - Change the formatter and linter to skip `.claude/**`.
+  
+  Local agent settings and worktrees no longer fail `vp check`. A site can delete `ignore: [".claude/**"]` from its `vite.config.ts`.
+
+### Patch Changes
+
+- [#13](https://github.com/lupinum-dev/website-config/pull/13) [`2be5a8c`](https://github.com/lupinum-dev/website-config/commit/2be5a8c7d179924a54a44493ce0f0d5495aa661a) Thanks [@Mat4m0](https://github.com/Mat4m0)! - Fix the supported Node.js versions: 22.18 or later, 24.11 or later, or 26.
+  
+  The package allowed older versions, but `vite-plus` does not support them.
+
 ## 0.3.0
 
 ### Minor Changes
